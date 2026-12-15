@@ -33,7 +33,7 @@
         <a class="hero__btn hero__btn--gold" :href="whatsappUrl" target="_blank" rel="noopener">
           Agendar no WhatsApp
         </a>
-        <a class="hero__btn hero__btn--ghost" href="#servicos">Ver serviços</a>
+        <a class="hero__btn hero__btn--ghost" href="#servicos" @click="goToServices">Ver serviços</a>
       </div>
 
       <p class="hero__rating">
@@ -64,6 +64,18 @@ export default {
     whatsappUrl() {
       const msg = 'Olá! Gostaria de agendar um horário na Celly Beauty.'
       return `https://wa.me/${this.whatsapp}?text=${encodeURIComponent(msg)}`
+    }
+  },
+  methods: {
+    // Rola até o topo da seção de serviços, logo abaixo do header fixo
+    goToServices(event) {
+      const target = document.querySelector('#servicos')
+      if (!target) return
+      event.preventDefault()
+      const header = document.querySelector('.header')
+      const offset = header ? header.offsetHeight : 0
+      const top = target.getBoundingClientRect().top + window.scrollY - offset
+      window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' })
     }
   }
 }
