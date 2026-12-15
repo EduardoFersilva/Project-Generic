@@ -1,7 +1,7 @@
 <template>
   <header class="header">
     <div class="header__bar">
-      <a href="#inicio" class="header__logo" aria-label="Celly Beauty – início" @click="select('')">
+      <a href="#inicio" class="header__logo" aria-label="Celly Beauty – início" @click="select('', $event)">
         <!-- Para usar a imagem do logo: <img src="@/assets/images/logo.png" alt="Celly Beauty" /> -->
         <span class="header__logo-script">Celly</span>
         <span class="header__logo-sub">BEAUTY</span>
@@ -15,7 +15,7 @@
             class="header__link"
             :class="{ 'is-active': activeHref === link.href }"
             :aria-current="activeHref === link.href ? 'location' : null"
-            @click="select(link.href)"
+            @click="select(link.href, $event)"
         >
           {{ link.label }}
         </a>
@@ -43,7 +43,7 @@
           class="header__menu-link"
           :class="{ 'is-active': activeHref === link.href }"
           :aria-current="activeHref === link.href ? 'location' : null"
-          @click="select(link.href)"
+          @click="select(link.href, $event)"
       >
         {{ link.label }}
       </a>
@@ -90,11 +90,24 @@ export default {
       this.menuOpen = false
     },
     // Clique: marca o link na hora e trava o destaque até a rolagem terminar
-    select(href) {
+    select(href, event) {
       this.activeHref = href
       this.menuOpen = false
       this.locked = true
       this.unlockLater()
+      this.scrollToSection(href || '#inicio', event)
+    },
+    // Rola até o topo da seção, logo abaixo do header fixo
+    scrollToSection(hash, event) {
+      const target = document.querySelector(hash)
+      if (!target) return
+      if (event) event.preventDefault()
+      const headerHeight = this.$el.offsetHeight
+      const top = hash === '#inicio'
+          ? 0
+          : target.getBoundingClientRect().top + window.scrollY - headerHeight
+      window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' })
+      history.replaceState(null, '', hash)
     },
     unlockLater() {
       clearTimeout(this.lockTimer)
