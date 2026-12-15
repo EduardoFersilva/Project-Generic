@@ -1,0 +1,158 @@
+@use 'sass:color'
+@use '@/styles/colors.sass' as *
+@use '@/styles/layout.sass' as *
+
+// Fontes (Lora nos títulos, Jost no texto)
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Jost:wght@400;500;600&display=swap')
+
+
+$font-body: 'Jost', system-ui, sans-serif
+$font-display: 'Lora', Georgia, serif
+$breakpoint: 820px
+$phone: 520px
+
+.hours
+  display: flex
+  align-items: center
+  min-height: 85vh
+  min-height: 85dvh
+  padding: clamp(3.5rem, 8vw, 6rem) 0
+  background: $bg
+  color: $ink
+  font-family: $font-body
+
+  &__wrap
+    display: grid
+    grid-template-columns: 1fr 1fr
+    gap: clamp(2rem, 10vw, 130px)
+    align-items: center
+    +container
+
+  &__intro
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    gap: 1rem
+
+  &__title
+    font-family: $font-display
+    font-size: clamp(1.9rem, 4.2vw, 2.6rem)
+    font-weight: 500
+    line-height: 1.2
+    letter-spacing: -0.01em
+    color: $primary
+
+  &__lead
+    max-width: 52ch
+    margin: 0
+    font-size: 1.1rem
+    color: $mute
+
+  &__photo
+    display: block
+    width: 100%
+    aspect-ratio: 16 / 10
+    max-height: 300px
+    border-radius: 16px
+    object-fit: cover
+    box-shadow: 0 12px 40px rgba($primary, .08)
+
+  &__card
+    display: flex
+    flex-direction: column
+    gap: .25rem
+    padding: 1.25rem 1.5rem .5rem
+    border: 1px solid $line
+    border-radius: 16px
+    background: $card
+    box-shadow: 0 12px 40px rgba($primary, .08)
+
+  &__card-head
+    display: flex
+    align-items: center
+    gap: .6rem
+    margin: 0
+    padding-bottom: .9rem
+    border-bottom: 1px solid $line
+    font-weight: 600
+    color: $primary
+
+    svg
+      flex-shrink: 0
+
+  &__table
+    width: 100%
+    border-collapse: collapse
+
+  &__row
+    th,
+    td
+      padding: 1rem .25rem
+      border-bottom: 1px solid $line
+      font-weight: 400
+      text-align: left
+
+    td
+      text-align: right
+      white-space: nowrap
+
+    &:last-child
+      th,
+      td
+        border-bottom: 0
+
+    &.is-closed
+      color: color.mix($mute, $bg, 75%)
+
+    &.is-today
+      color: $primary
+
+      th,
+      td
+        font-weight: 600
+
+  &__day-wrap
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: .25rem .6rem
+
+  &__tag
+    padding: .1rem .5rem
+    border-radius: 999px
+    background: $accent
+    color: $on-accent
+    font-size: .7rem
+    font-weight: 500
+
+  &__sr
+    position: absolute
+    width: 1px
+    height: 1px
+    overflow: hidden
+    clip: rect(0 0 0 0)
+    white-space: nowrap
+
+@media (max-width: $breakpoint)
+  .hours
+    &__wrap
+      grid-template-columns: 1fr
+      gap: 2.25rem
+
+// Celulares
+@media (max-width: $phone)
+  .hours
+    &__photo
+      aspect-ratio: 16 / 9
+
+    &__card
+      padding: 1rem 1.1rem .25rem
+
+    &__card-head
+      font-size: .95rem
+
+    &__row
+      th,
+      td
+        padding: .85rem .2rem
+        font-size: .95rem

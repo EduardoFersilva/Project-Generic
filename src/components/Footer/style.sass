@@ -1,0 +1,126 @@
+@use '@/styles/colors.sass' as *
+@use '@/styles/layout.sass' as *
+
+// Fontes (Jost para o texto e Poiret One para o logo)
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Poiret+One&display=swap')
+
+
+$font-body: 'Jost', system-ui, sans-serif
+$font-logo: 'Poiret One', 'Jost', sans-serif
+$phone: 520px
+
+.footer
+  padding: 1.75rem 0 calc(1.5rem + env(safe-area-inset-bottom, 0px))
+  background: $primary-dark
+  color: $on-primary
+  font-family: $font-body
+
+  &__wrap
+    display: flex
+    flex-direction: column
+    align-items: center
+    gap: .6rem
+    text-align: center
+    +container
+
+  // Logo igual ao do Header
+  &__logo
+    display: inline-flex
+    flex-direction: column
+    align-items: center
+    margin-bottom: .25rem
+    line-height: 1
+    text-decoration: none
+    color: inherit
+
+    &:focus-visible
+      outline: 3px solid $accent
+      outline-offset: 4px
+
+  &__logo-script
+    font-family: $font-logo
+    font-size: 2.4rem
+    font-weight: 400
+    line-height: 1
+    color: $on-primary
+
+  &__logo-sub
+    margin-top: .25rem
+    padding-left: .6em
+    font-size: .65rem
+    letter-spacing: .6em
+    color: $accent
+
+  &__contact
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    justify-content: center
+    gap: .75rem
+    margin: 0
+    font-size: 1.1rem
+    font-weight: 500
+
+  &__link
+    padding: .5rem .25rem
+    color: $accent
+    text-decoration: underline
+    text-underline-offset: 3px
+    transition: color .2s
+    -webkit-tap-highlight-color: transparent
+    touch-action: manipulation
+
+    @media (hover: hover)
+      &:hover
+        color: $accent-hover
+
+    &:focus-visible
+      outline: 3px solid $accent
+      outline-offset: 4px
+      border-radius: 4px
+
+  &__divider
+    color: $on-primary
+
+  &__phone
+    padding: .5rem .25rem
+    color: $on-primary
+    text-decoration: none
+    -webkit-tap-highlight-color: transparent
+    touch-action: manipulation
+
+    @media (hover: hover)
+      &:hover
+        text-decoration: underline
+        text-underline-offset: 3px
+
+    &:focus-visible
+      outline: 3px solid $accent
+      outline-offset: 4px
+      border-radius: 4px
+
+  &__copy
+    margin: 0
+    font-size: .9rem
+    color: rgba($on-primary, .7)
+
+// Celulares
+@media (max-width: $phone)
+  .footer
+    // um contato embaixo do outro, sem o "|" solto no fim da linha
+    &__contact
+      flex-direction: column
+      gap: 0
+      font-size: 1rem
+
+    &__divider
+      display: none
+
+    &__copy
+      font-size: .85rem
+      text-wrap: balance
+
+@media (prefers-reduced-motion: reduce)
+  .footer
+    &__link
+      transition: none

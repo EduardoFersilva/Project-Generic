@@ -1,0 +1,275 @@
+@use '@/styles/colors.sass' as *
+@use '@/styles/layout.sass' as *
+
+// Fontes (Lora nos títulos, Jost no texto)
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Jost:wght@400;500;600&display=swap')
+
+
+$font-body: 'Jost', system-ui, sans-serif
+$font-display: 'Lora', Georgia, serif
+$breakpoint: 820px
+$phone: 520px
+
+.schedule
+  display: flex
+  align-items: center
+  min-height: 85vh
+  min-height: 85dvh
+  padding: clamp(3.5rem, 8vw, 6rem) 0
+  background: $bg
+  color: $ink
+  font-family: $font-body
+
+  &__wrap
+    display: grid
+    grid-template-columns: 1fr 1fr
+    gap: clamp(2rem, 10vw, 130px)
+    align-items: center
+    +container
+
+  &__title
+    margin: 0 0 1rem
+    font-family: $font-display
+    font-size: clamp(1.9rem, 4.2vw, 2.6rem)
+    font-weight: 500
+    line-height: 1.2
+    letter-spacing: -0.01em
+    color: $primary
+
+  &__lead
+    max-width: 52ch
+    margin: 0
+    font-size: 1.1rem
+    color: $mute
+
+  // Foto do salão
+  &__visual
+    margin-top: 2rem
+    border-radius: 16px
+    overflow: hidden
+
+  &__image
+    display: block
+    width: 100%
+    height: 300px
+    object-fit: cover
+
+  // Cartão do formulário
+  &__card
+    width: 100%
+    justify-self: end
+    display: flex
+    flex-direction: column
+    gap: 1.5rem
+    padding: 1.75rem
+    border: 1px solid $line
+    border-radius: 16px
+    background: $card
+    box-shadow: 0 12px 40px rgba($primary, .08)
+
+  &__group
+    display: flex
+    flex-direction: column
+    gap: 10px
+    min-width: 0
+
+  &__label
+    display: block
+    margin: 0
+    padding: 0
+    font-size: .95rem
+    font-weight: 600
+
+  &__chips
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr))
+    gap: .6rem
+
+  &__chip
+    min-height: 2.75rem
+    padding: .8rem .5rem
+    border: 1px solid $line
+    border-radius: 10px
+    background: $card
+    color: $ink
+    font: inherit
+    font-size: .95rem
+    cursor: pointer
+    transition: background .15s, color .15s, border-color .15s
+
+    @media (hover: hover)
+      &:hover
+        border-color: $primary
+
+    &:focus-visible
+      outline: 3px solid $accent
+      outline-offset: 2px
+
+    &[aria-pressed="true"]
+      border-color: $primary
+      background: $primary
+      color: $on-primary
+
+  &__field
+    display: block
+    width: 100%
+    min-height: 3rem
+    margin: 0
+    padding: .9rem 1rem
+    border: 1px solid $line
+    border-radius: 10px
+    background: $card
+    color: $ink
+    font: inherit
+    font-size: 1rem
+
+    &::placeholder
+      color: $mute
+
+    &:focus-visible
+      outline: none
+      border-color: $primary
+
+  // Select personalizado (menu de período)
+  &__select
+    position: relative
+
+  &__select-trigger
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 10px
+    width: 100%
+    min-height: 3rem
+    padding: .9rem 1rem
+    border: 1px solid $line
+    border-radius: 10px
+    background: $card
+    color: $ink
+    font: inherit
+    font-size: 1rem
+    text-align: left
+    cursor: pointer
+    transition: border-color .15s
+
+    @media (hover: hover)
+      &:hover
+        border-color: $primary
+
+    &:focus-visible
+      outline: 3px solid $accent
+      outline-offset: 2px
+
+    .is-open > &
+      border-color: $primary
+
+  &__chevron
+    flex-shrink: 0
+    transition: transform .2s
+
+    .is-open &
+      transform: rotate(180deg)
+
+  &__options
+    position: absolute
+    top: calc(100% + 8px)
+    left: 0
+    right: 0
+    z-index: 10
+    display: flex
+    flex-direction: column
+    gap: 2px
+    margin: 0
+    padding: .5rem
+    list-style: none
+    border: 1px solid $line
+    border-radius: 12px
+    background: $card
+    box-shadow: 0 12px 32px rgba($primary, .16)
+
+  &__option
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 10px
+    padding: .85rem 1rem
+    border-radius: 8px
+    color: $ink
+    cursor: pointer
+
+    &.is-active
+      background: $tint
+
+    &.is-selected
+      color: $primary
+      font-weight: 600
+
+  &__check
+    flex-shrink: 0
+    color: $primary
+
+  &__actions
+    display: flex
+    flex-direction: column
+    gap: .75rem
+
+  &__submit
+    display: block
+    padding: .85rem 1.6rem
+    border-radius: 10px
+    background: $primary
+    color: $on-primary
+    font-size: .95rem
+    font-weight: 500
+    text-align: center
+    text-decoration: none
+    transition: background .2s
+
+    @media (hover: hover)
+      &:hover
+        background: $primary-dark
+
+    &:focus-visible
+      outline: 3px solid $accent
+      outline-offset: 3px
+
+  &__note
+    margin: 0
+    font-size: .85rem
+    text-align: center
+    color: $mute
+
+@media (max-width: $breakpoint)
+  .schedule
+    &__wrap
+      grid-template-columns: 1fr
+      gap: 2.25rem
+
+    &__image
+      height: 220px
+
+    &__card
+      max-width: none
+      justify-self: stretch
+
+// Celulares
+@media (max-width: $phone)
+  .schedule
+    &__card
+      gap: 1.25rem
+      padding: 1.25rem
+
+    // 2 colunas: sem isso cada serviço ocupava uma linha inteira
+    &__chips
+      grid-template-columns: 1fr 1fr
+
+    &__image
+      height: 180px
+
+@media (prefers-reduced-motion: reduce)
+  .schedule
+    &__chip,
+    &__submit,
+    &__select-trigger,
+    &__chevron
+      transition: none

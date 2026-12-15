@@ -1,0 +1,15 @@
+// Layout padrão do projeto (use com: @import '@/styles/layout.sass')
+// Para mudar a largura máxima de TODAS as telas, altere só $container-max.
+
+$container-max: 1300px
+$header-height: 80px // altura do header fixo (igual ao $bar-height do Header)
+$container-padding: clamp(1rem, 4vw, 3rem)
+
+// Uso: dentro de qualquer seletor, escreva  +container
+// Largura diferente em uma tela específica: +container(900px)
+=container($max: $container-max)
+  width: 100%
+  max-width: $max
+  margin-inline: auto
+  padding-inline: $container-padding
+  box-sizing: border-box

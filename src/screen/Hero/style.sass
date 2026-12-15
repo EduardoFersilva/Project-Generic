@@ -1,0 +1,191 @@
+@use 'sass:color'
+@use '@/styles/colors.sass' as *
+
+// Fontes (Jost para o texto e Poiret One para o logo)
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Poiret+One&display=swap')
+
+
+$font-body: 'Jost', system-ui, sans-serif
+$font-logo: 'Poiret One', 'Jost', sans-serif
+$header-height: 80px
+$breakpoint: 820px
+$phone: 520px
+
+.hero
+  position: relative
+  display: grid
+  place-items: center
+  min-height: calc(100vh - #{$header-height})
+  min-height: calc(100dvh - #{$header-height})
+  padding: 4rem 1.25rem
+  overflow: hidden
+  color: $on-primary
+  font-family: $font-body
+  background: radial-gradient(ellipse at 30% 20%, color.mix($teal, $primary, 18%) 0%, $primary 45%, $primary-dark 100%)
+
+  &__leaves
+    position: absolute
+    inset: 0
+    width: 100%
+    height: 100%
+
+  &__leaf
+    fill: $teal
+    fill-opacity: .22
+    stroke: $accent
+    stroke-opacity: .55
+    stroke-width: 1.2
+
+    &--2
+      fill-opacity: .14
+
+    &--3
+      fill: color.mix($teal, $on-primary, 70%)
+      fill-opacity: .18
+
+    &--4
+      fill-opacity: .12
+
+  &__inner
+    position: relative
+    width: 100%
+    max-width: 640px
+    text-align: center
+    animation: hero-rise .9s ease-out both
+
+  &__logo
+    display: flex
+    flex-direction: column
+    align-items: center
+    margin: 0
+    font-weight: 400
+    line-height: .9
+
+  &__logo-script
+    font-family: $font-logo
+    font-size: clamp(4.5rem, 19vw, 9.5rem)
+    font-weight: 400
+    text-shadow: 0 6px 30px rgba(0, 0, 0, .3)
+
+  &__logo-sub
+    margin-top: .2rem
+    padding-left: .8em
+    font-size: clamp(.8rem, 2.4vw, 1.1rem)
+    letter-spacing: .8em
+    color: $accent
+
+  &__text
+    max-width: 34ch
+    margin: 1.75rem auto 2rem
+    font-size: 1.15rem
+    color: color.mix($on-primary, $tint, 55%)
+
+  &__actions
+    display: flex
+    flex-wrap: wrap
+    justify-content: center
+    gap: .75rem
+
+  &__btn
+    display: inline-block
+    padding: .85rem 1.6rem
+    border: 1.5px solid transparent
+    border-radius: 999px
+    font-size: .95rem
+    font-weight: 500
+    text-align: center
+    text-decoration: none
+    transition: background .2s, color .2s, border-color .2s
+
+    &:focus-visible
+      outline: 3px solid $on-primary
+      outline-offset: 3px
+
+    &--gold
+      background: $accent
+      color: $on-accent
+
+      @media (hover: hover)
+        &:hover
+          background: $accent-hover
+
+    &--ghost
+      border-color: rgba($on-primary, .5)
+      color: $on-primary
+
+      @media (hover: hover)
+        &:hover
+          border-color: $accent
+          color: $accent
+
+  &__rating
+    margin: 2rem 0 0
+    font-size: .95rem
+    color: $tint
+
+  &__stars
+    margin-right: .35rem
+    letter-spacing: .1em
+    color: $accent
+
+@keyframes hero-rise
+  from
+    opacity: 0
+    transform: translateY(18px)
+  to
+    opacity: 1
+    transform: none
+
+@media (max-width: $breakpoint)
+  .hero
+    padding: 5rem 1.25rem
+
+// Celulares
+@media (max-width: $phone)
+  .hero
+    padding: 3.5rem 1.25rem
+
+    // folhas mais discretas para não atrapalhar a leitura
+    &__leaf
+      stroke-opacity: .3
+
+    &__text
+      margin: 1.25rem auto 1.75rem
+      font-size: 1.05rem
+
+    // botões empilhados, na largura toda (fáceis de tocar)
+    &__actions
+      flex-direction: column
+      align-items: stretch
+      max-width: 20rem
+      margin-inline: auto
+
+    &__btn
+      padding: 1rem 1.6rem
+
+    &__rating
+      margin-top: 1.5rem
+      font-size: .9rem
+      text-wrap: balance
+
+// Celular deitado (pouca altura)
+@media (max-height: 520px) and (orientation: landscape)
+  .hero
+    padding: 2rem 1.25rem
+
+    &__logo-script
+      font-size: 4rem
+
+    &__text
+      margin: 1rem auto 1.25rem
+
+    &__rating
+      margin-top: 1rem
+
+@media (prefers-reduced-motion: reduce)
+  .hero
+    &__inner
+      animation: none
+
+    &__btn
+      transition: none

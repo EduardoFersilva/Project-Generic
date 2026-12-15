@@ -1,0 +1,156 @@
+@use '@/styles/colors.sass' as *
+@use '@/styles/layout.sass' as *
+
+// Fontes (Lora nos títulos, Jost no texto)
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Jost:wght@400;500;600&display=swap')
+
+
+$font-body: 'Jost', system-ui, sans-serif
+$font-display: 'Lora', Georgia, serif
+$shadow: 0 12px 40px rgba($primary, .08)
+$breakpoint: 820px
+$phone: 520px
+
+.address
+  display: flex
+  align-items: center
+  min-height: 85vh
+  min-height: 85dvh
+  padding: clamp(3.5rem, 8vw, 6rem) 0
+  background: $tint
+  color: $ink
+  font-family: $font-body
+
+  &__wrap
+    display: grid
+    grid-template-columns: 1fr 1fr
+    gap: clamp(2rem, 10vw, 130px)
+    align-items: stretch
+    +container
+
+  &__info
+    display: flex
+    flex-direction: column
+    justify-content: center
+    align-items: stretch
+    gap: 1rem
+
+  &__title
+    font-family: $font-display
+    font-size: clamp(1.9rem, 4.2vw, 2.6rem)
+    font-weight: 500
+    line-height: 1.2
+    letter-spacing: -0.01em
+    color: $primary
+
+  &__lead
+    max-width: 52ch
+    margin: 0
+    font-size: 1.1rem
+    color: $mute
+
+  &__card
+    display: flex
+    flex-direction: column
+    margin: 0
+    padding: .5rem 1.75rem
+    list-style: none
+    border: 1px solid $line
+    border-radius: 16px
+    background: $card
+    box-shadow: $shadow
+
+  &__item
+    display: flex
+    align-items: center
+    gap: 1rem
+    padding: 1rem 0
+    border-bottom: 1px solid $line
+
+    &:last-child
+      border-bottom: 0
+
+  &__icon
+    flex-shrink: 0
+    display: grid
+    place-items: center
+    width: 2.75rem
+    height: 2.75rem
+    border-radius: 12px
+    background: $tint
+    color: $primary
+
+    .pi
+      font-size: 1.15rem
+
+  &__item-body
+    display: flex
+    flex-direction: column
+    gap: .15rem
+    min-width: 0
+
+  &__label
+    font-size: .85rem
+    font-weight: 600
+    color: $mute
+
+  &__value
+    color: $ink
+    text-decoration: none
+    overflow-wrap: anywhere
+    -webkit-tap-highlight-color: transparent
+
+    &:is(a)
+      display: block
+      padding: .25rem 0
+      touch-action: manipulation
+
+    @media (hover: hover)
+      &:is(a):hover
+        color: $primary
+        text-decoration: underline
+
+    &:is(a):focus-visible
+      outline: 3px solid $accent
+      outline-offset: 3px
+      border-radius: 4px
+
+  &__map
+    width: 100%
+    min-height: 550px
+    border: 0
+    border-radius: 16px
+    box-shadow: $shadow
+
+@media (max-width: $breakpoint)
+  .address
+    &__wrap
+      grid-template-columns: 1fr
+      gap: 2.25rem
+
+    &__map
+      min-height: 360px
+
+// Celulares
+@media (max-width: $phone)
+  .address
+    &__card
+      padding: .25rem 1.1rem
+
+    &__item
+      gap: .85rem
+      padding: .85rem 0
+
+    &__icon
+      width: 2.5rem
+      height: 2.5rem
+
+    &__map
+      min-height: 300px
+
+// Telas de toque: o mapa não "prende" a rolagem da página.
+// (O endereço acima abre o Google Maps para navegar.)
+@media (hover: none)
+  .address
+    &__map
+      pointer-events: none
